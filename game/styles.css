@@ -1,0 +1,92 @@
+/* Cinderline GP — off-the-road corner HUD, tabular racing typography. */
+html, body { margin: 0; height: 100%; overflow: hidden; background: #0c0e12; }
+#race-canvas { position: fixed; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; }
+#status { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+#hud { position: fixed; inset: 0; pointer-events: none; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; color: #eef1f5; }
+.hud-corner { position: absolute; display: flex; flex-direction: column; gap: 8px; }
+.hud-top-right { top: 16px; right: 16px; align-items: flex-end; }
+.hud-bottom-right { bottom: 16px; right: 16px; align-items: flex-end; }
+.hud-bottom-left { bottom: 16px; left: 16px; align-items: flex-start; }
+.hud-pill {
+  background: rgba(12, 15, 22, 0.82);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  border-left: 3px solid #e63946;
+  border-radius: 8px;
+  padding: 8px 14px;
+  display: flex; align-items: baseline; gap: 12px;
+  font-variant-numeric: tabular-nums;
+}
+.hud-sub { font-size: 15px; padding: 5px 12px; border-left-color: #2f80ed; }
+.lap-counter { font-size: 30px; font-weight: 800; letter-spacing: 0.5px; }
+.position { font-size: 30px; font-weight: 800; color: #ffb800; }
+#hud-time { font-weight: 700; }
+#hud-delta { font-weight: 700; }
+.speed-readout { font-size: 48px; font-weight: 800; line-height: 1; }
+.speed-unit { font-size: 16px; font-weight: 700; color: #8b93a3; }
+.hud-badge { font-size: 13px; font-weight: 800; color: #10131a; background: #ffb800; border-radius: 4px; padding: 2px 8px; }
+.rpm-track { display: inline-block; width: 150px; height: 10px; background: rgba(255,255,255,0.14); border-radius: 5px; overflow: hidden; vertical-align: middle; }
+.rpm-fill { display: block; height: 100%; width: 0%; background: #3ddc74; }
+#hud-gear { font-weight: 800; font-size: 15px; }
+.hud-tag { font-size: 14px; font-weight: 700; letter-spacing: 0.5px; border-left-color: #a8f028; }
+.hud-hint { font-size: 12px; color: rgba(238,241,245,0.85); text-shadow: 0 1px 2px rgba(0,0,0,0.8); padding: 2px 6px; }
+
+/* Standing-start gantry lights. */
+.start-gantry-lights {
+  position: absolute; top: 18px; left: 50%; transform: translateX(-50%);
+  display: flex; gap: 14px; align-items: center;
+  background: rgba(12, 15, 22, 0.82); border: 1px solid rgba(255,255,255,0.22);
+  border-radius: 12px; padding: 12px 18px;
+}
+.light-pod { width: 30px; height: 30px; border-radius: 50%; background: #2a2f3a; border: 2px solid #565d6c; }
+.light-pod.lit { background: #ff2d1e; border-color: #ff6b5e; box-shadow: 0 0 18px rgba(255,45,30,0.9); }
+.light-pod.go { background: #3ddc74; border-color: #7df0a8; box-shadow: 0 0 18px rgba(61,220,116,0.9); }
+.start-go { font-size: 34px; font-weight: 800; color: #3ddc74; letter-spacing: 2px; }
+
+/* Finish podium card. */
+.finish-podium-card {
+  position: fixed; inset: 0; display: flex; align-items: center; justify-content: center;
+  background: rgba(8, 10, 14, 0.45); pointer-events: none;
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif; color: #eef1f5;
+}
+.finish-card {
+  pointer-events: auto;
+  background: rgba(12, 15, 22, 0.92); border: 1px solid rgba(255,255,255,0.25);
+  border-radius: 14px; padding: 22px 28px; min-width: 460px; max-width: 640px;
+}
+.finish-card h1 { margin: 0 0 12px; font-size: 30px; letter-spacing: 1px; }
+.finish-row {
+  display: flex; gap: 14px; align-items: baseline;
+  padding: 7px 4px; border-bottom: 1px solid rgba(255,255,255,0.12);
+  font-variant-numeric: tabular-nums;
+}
+.finish-row.you { background: rgba(255, 184, 0, 0.14); }
+.finish-pos { font-weight: 800; width: 34px; }
+.finish-name { font-weight: 700; flex: 1; }
+.finish-time, .finish-best { color: #c8cdd8; font-size: 14px; }
+.finish-actions { display: flex; gap: 10px; margin-top: 16px; }
+.finish-actions button, #garage-start {
+  font: inherit; font-weight: 800; cursor: pointer; color: #10131a;
+  background: #ffb800; border: none; border-radius: 8px; padding: 11px 18px;
+}
+.finish-actions button:hover, #garage-start:hover { background: #ffc93c; }
+
+/* Garage. */
+.garage-modal {
+  position: fixed; inset: 0; display: flex; align-items: center; justify-content: center;
+  background: rgba(8, 10, 14, 0.78);
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif; color: #eef1f5;
+}
+.garage-card {
+  background: rgba(16, 19, 26, 0.96); border: 1px solid rgba(255,255,255,0.22);
+  border-radius: 14px; padding: 26px 32px; max-width: 560px;
+}
+.garage-card h1 { margin: 0; font-size: 40px; letter-spacing: 2px; }
+.garage-sub { color: #c8cdd8; margin: 6px 0 14px; }
+.garage-card h2 { font-size: 14px; letter-spacing: 2px; color: #8b93a3; margin: 14px 0 6px; }
+.pick { display: block; padding: 7px 8px; border-radius: 8px; cursor: pointer; }
+.pick:hover { background: rgba(255,255,255,0.07); }
+.pick input { accent-color: #e63946; }
+.garage-choice { font-weight: 800; letter-spacing: 1px; color: #ffb800; }
+#garage-start { margin-top: 8px; font-size: 17px; }
+.garage-keys { color: #8b93a3; font-size: 13px; margin-top: 14px; }

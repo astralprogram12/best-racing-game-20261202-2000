@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cinderline GP — Top-Down Circuit Racer</title>
+<link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+<canvas id="race-canvas" width="1280" height="800" aria-label="Cinderline GP: a top-down circuit racer. Drive with WASD or arrow keys, Space to drift."></canvas>
+<p id="status" role="status" aria-live="polite"></p>
+
+<!-- Corner HUD: minimap is painted on the canvas; these pills are DOM. -->
+<div id="hud">
+  <div class="hud-corner hud-top-right">
+    <div class="hud-pill"><span id="hud-lap" class="lap-counter">LAP 1/3</span><span id="hud-position" class="position">P4/6</span></div>
+    <div class="hud-pill hud-sub"><span id="hud-time">00:00.00</span><span id="hud-delta">BEST</span></div>
+  </div>
+  <div class="hud-corner hud-bottom-right">
+    <div class="hud-pill"><span id="hud-speed" class="speed-readout">0</span><span class="speed-unit">KM/H</span><span id="hud-badge" class="hud-badge" style="display:none"></span></div>
+    <div class="hud-pill hud-sub"><span id="hud-gear">GEAR 1</span><span class="rpm-track"><span id="hud-rpm-fill" class="rpm-fill"></span></span></div>
+  </div>
+  <div class="hud-corner hud-bottom-left">
+    <div class="hud-pill hud-tag"><span id="hud-track-car">SAFFRON SWITCHBACK · VIPERA-4</span></div>
+    <div id="hud-hint" class="hud-hint">WASD / ARROWS · SPACE DRIFT · M MOUSE STEER · R RESTART</div>
+  </div>
+  <div id="start-lights" class="start-gantry-lights" style="display:none">
+    <span class="light-pod"></span><span class="light-pod"></span><span class="light-pod"></span><span class="light-pod"></span><span class="light-pod"></span>
+    <span id="start-go" class="start-go" style="display:none">GO!</span>
+  </div>
+</div>
+
+<!-- Finish classification overlay. -->
+<div id="finish-overlay" class="finish-podium-card" style="display:none">
+  <div class="finish-card">
+    <h1 id="finish-title">RACE COMPLETE</h1>
+    <div id="finish-table"></div>
+    <div class="finish-actions">
+      <button id="btn-next-track" type="button">NEXT TRACK</button>
+      <button id="btn-change-car" type="button">CHANGE CAR</button>
+      <button id="btn-race-again" type="button">RACE AGAIN</button>
+    </div>
+  </div>
+</div>
+
+<!-- Garage: track and car picker. -->
+<div id="garage-modal" class="garage-modal" style="display:none">
+  <div class="garage-card">
+    <h1>CINDERLINE GP</h1>
+    <p class="garage-sub">Pick a circuit and a car. Three laps, six cars, one winner.</p>
+    <h2>TRACK</h2>
+    <label class="pick"><input type="radio" name="track" value="saffron" checked> <b>Saffron Switchback</b> — canyon hairpin, golden hour</label>
+    <label class="pick"><input type="radio" name="track" value="saltflat"> <b>Saltflat Needle</b> — slipstream straights, high noon</label>
+    <label class="pick"><input type="radio" name="track" value="harbor"> <b>Harbor Dockyard</b> — pier hairpins, dusk floodlights</label>
+    <h2>CAR</h2>
+    <label class="pick"><input type="radio" name="car" value="vipera" checked> <b>Vipera-4</b> — open-wheel dart, best grip</label>
+    <label class="pick"><input type="radio" name="car" value="kodiak"> <b>Kodiak GT</b> — widebody wedge, top speed</label>
+    <label class="pick"><input type="radio" name="car" value="mantis"> <b>Mantis Evo</b> — twin-boom prototype, best exit</label>
+    <p id="garage-choice" class="garage-choice">SAFFRON · VIPERA</p>
+    <button id="garage-start" type="button">START RACE</button>
+    <p class="garage-keys">W / ↑ throttle · S / ↓ brake · A D steer · SPACE drift · R restart · M mouse steer</p>
+  </div>
+</div>
+
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
